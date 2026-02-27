@@ -133,7 +133,6 @@ export function CipherCard({
         const firstRotor = base[0] || "ABCDE";
         return Array.from({ length: rotorCount }, (_, i) => base[i] ?? firstRotor);
     }, [step.enigmaRotors, rotorCount]);
-    const enigmaAlphabet = useMemo(() => deriveAlphabet(enigmaRotors[0] ?? ""), [enigmaRotors]);
 
     const { hillMatrix, hillRows, hillCols } = useMemo(() => {
         const size = Math.min(Math.max(step.hillRows ?? 2, 2), 5);
@@ -302,11 +301,6 @@ export function CipherCard({
             key: buildEnigmaKey(parts, start),
         });
         setEnigmaError(null);
-    };
-
-    const handleLoadExampleRotors = () => {
-        const exampleRotors = ['CDEAB', 'BEACD', 'EADBC'];
-        setEnigmaState(exampleRotors, exampleRotors.length, rotorStart);
     };
 
     return (

@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input";
 import { MagicCard } from "@/components/ui/magic-card";
 import { Button } from "@/components/ui/button";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
-import { Particles } from "@/components/ui/particles";
 import { Switch } from "@/components/ui/switch";
 import { CipherCard, CipherStep } from "@/components/cipher/cipher-card";
 import { ciphers } from "@/lib/ciphers";
@@ -64,7 +63,6 @@ export default function Home() {
   return (
     <div className="min-h-screen relative overflow-hidden">
       <AnimatedGridPattern className="absolute inset-0 opacity-40" />
-      <Particles className="absolute inset-0" />
 
       <div className="relative z-10 container mx-auto p-4">
         <div className="text-center mb-8">
@@ -156,16 +154,14 @@ export default function Home() {
           <div className="flex gap-4 justify-center">
             <Button
               onClick={addNextCipher}
-              variant="outline"
-              className="relative overflow-hidden rounded-full px-6 py-3 text-sm font-semibold bg-white/70 text-slate-800 border border-slate-200/80 shadow-sm hover:bg-slate-100/90 transition-all duration-200 before:absolute before:inset-0 before:bg-gradient-to-r before:from-slate-100 before:via-transparent before:to-slate-100 before:opacity-0 hover:before:opacity-80 before:pointer-events-none"
+              className="relative overflow-hidden rounded-full px-6 py-3 text-sm font-semibold bg-white text-slate-800 border border-slate-900 shadow-sm transition-all duration-200 hover:bg-slate-200 focus-visible:ring-slate-400"
             >
               Add Next Cipher
             </Button>
-            
+
             <Button
               onClick={processChain}
-              variant="outline"
-              className="relative overflow-hidden rounded-full px-6 py-3 text-sm font-semibold bg-white/80 text-slate-900 border border-slate-200/80 shadow-sm hover:bg-slate-100/90 transition-all duration-200 before:absolute before:inset-0 before:bg-gradient-to-r before:from-slate-100 before:via-transparent before:to-slate-100 before:opacity-0 hover:before:opacity-80 before:pointer-events-none"
+              className="relative overflow-hidden rounded-full px-6 py-3 text-sm font-semibold bg-slate-800 text-white border border-slate-900 shadow-sm transition-all duration-200 hover:bg-slate-700 focus-visible:ring-slate-400"
             >
               {mode === 'encode' ? 'Encode' : 'Decode'}
             </Button>

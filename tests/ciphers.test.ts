@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   AffineCipher,
-  CaesarCipher,
   EnigmaCipher,
   HillCipher,
   PlayfairCipher,
