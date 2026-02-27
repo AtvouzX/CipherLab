@@ -170,3 +170,36 @@ describe('Hill cipher', () => {
     expect(() => cipher.encode('TEST', '1 0 0 0 0 0; 0 1 0 0 0 0; 0 0 1 0 0 0; 0 0 0 1 0 0; 0 0 0 0 1 0; 0 0 0 0 0 1')).toThrow(/2x2|5x5|supported/i);
   });
 });
+
+// Cipher chain
+
+describe('Cipher chaining', () => {
+  const vigenere = new VigenereCipher();
+  const affine = new AffineCipher();
+  const enigma = new EnigmaCipher();
+
+  const chain = [
+    { cipher: vigenere, key: 'KEY' },
+    { cipher: affine, key: '5,8' },
+    {
+      cipher: enigma,
+      key: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ; BCDEFGHIJKLMNOPQRSTUVWXYZA; ZABCDEFGHIJKLMNOPQRSTUVWXY',
+    },
+  ];
+
+  const applyChain = (text: string) =>
+    chain.reduce((acc, step) => step.cipher.process(acc, step.key, 'encode'), text);
+
+  const reverseChain = (text: string) =>
+    [...chain]
+      .reverse()
+      .reduce((acc, step) => step.cipher.process(acc, step.key, 'decode'), text);
+
+  it('encodes through the chain then decodes back to original', () => {
+    const text = 'CHAINED CIPHERS ROCK';
+    const encoded = applyChain(text);
+    expect(encoded).not.toBe(text);
+    const decoded = reverseChain(encoded);
+    expect(decoded).toBe(text);
+  });
+});

@@ -38,7 +38,7 @@ const cipherMeta: Record<
 > = {
     "Vigenère": {
         description: "Polyalphabetic substitution using a keyword",
-        placeholder: "e.g., LEMON",
+        placeholder: "e.g., VIVARIUM",
         hint: "Letters only",
     },
     Affine: {
@@ -48,7 +48,7 @@ const cipherMeta: Record<
     },
     Playfair: {
         description: "Digraph substitution using a 5x5 grid",
-        placeholder: "e.g., PLAYFAIR",
+        placeholder: "e.g., SHOKA",
         hint: "Keyword builds the grid (J merged into I)",
     },
     Hill: {
@@ -78,7 +78,7 @@ const isPermutationOfAlphabet = (rotor: string, alphabet: string): boolean => {
 function renderPlayfairGrid(step: CipherStep) {
     if (step.cipher?.name !== "Playfair" || !step.key) return null;
     try {
-        const grid = (step.cipher as any).getGrid?.(step.key) as string[][] | undefined;
+        const grid = (step.cipher as { getGrid?: (key: string) => string[][] }).getGrid?.(step.key);
         if (!grid) return null;
         return (
             <div className="flex justify-center">
@@ -149,7 +149,7 @@ export function CipherCard({
             matrix.push(filled);
         }
         return { hillMatrix: matrix, hillRows: finalSize, hillCols: finalSize };
-    }, [step.hillMatrix, step.hillRows, step.hillCols]);
+    }, [step.hillMatrix, step.hillRows]);
 
     const formatMatrixKey = (matrix: number[][]) =>
         matrix.map((row) => row.join(" ")).join("; ");
@@ -325,13 +325,14 @@ export function CipherCard({
                         </p>
                     </div>
                     {cipherChainLength > 1 && (
-                        <Button
-                            variant="destructive"
-                            size="sm"
-                            onClick={() => onRemove(step.id)}
-                        >
-                            Remove
-                        </Button>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="rounded-full border-slate-300 text-slate-700 hover:bg-slate-100"
+                                onClick={() => onRemove(step.id)}
+                            >
+                                Remove
+                            </Button>
                     )}
                 </div>
 

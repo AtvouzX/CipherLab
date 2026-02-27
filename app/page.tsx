@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { MagicCard } from "@/components/ui/magic-card";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,13 @@ export default function Home() {
   const [cipherChain, setCipherChain] = useState<CipherStep[]>([
     { id: "1", cipher: ciphers[0], key: "", output: "" }
   ]);
+
+  const backgroundLayer = useMemo(
+    () => (
+      <AnimatedGridPattern className="absolute inset-0 opacity-40" />
+    ),
+    []
+  );
 
   const updateCipherStep = (id: string, updates: Partial<CipherStep>) => {
     setCipherChain(prev => prev.map(step =>
@@ -33,7 +40,7 @@ export default function Home() {
       hillCols: 2,
       hillMatrix: [[1, 0], [0, 1]],
       enigmaRotorCount: 1,
-      enigmaRotors: ['ABC'],
+      enigmaRotors: ['ADO'],
       enigmaStart: 0,
     }]);
   };
@@ -62,7 +69,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen relative overflow-hidden">
-      <AnimatedGridPattern className="absolute inset-0 opacity-40" />
+      {backgroundLayer}
 
       <div className="relative z-10 container mx-auto p-4">
         <div className="text-center mb-8">
@@ -123,24 +130,25 @@ export default function Home() {
                 if (cipher?.name === "Hill") {
                   updateCipherStep(id, {
                     cipher,
-                    hillRows: cipherChain.find((s) => s.id === id)?.hillRows ?? 2,
-                    hillCols: cipherChain.find((s) => s.id === id)?.hillCols ?? 2,
-                    hillMatrix: cipherChain.find((s) => s.id === id)?.hillMatrix ?? [[1, 0], [0, 1]],
-                    key: cipherChain.find((s) => s.id === id)?.key || "1 0; 0 1",
+                    hillRows: 2,
+                    hillCols: 2,
+                    hillMatrix: [[1, 0], [0, 1]],
+                    key: "1 0; 0 1",
+                    output: "",
                   });
                 } else if (cipher?.name === "Enigma") {
-                  const existing = cipherChain.find((s) => s.id === id);
-                  const rotors = existing?.enigmaRotors ?? ['ABC'];
-                  const start = existing?.enigmaStart ?? 0;
+                  const rotors = ['ADO'];
+                  const start = 0;
                   updateCipherStep(id, {
                     cipher,
                     enigmaRotorCount: rotors.length,
                     enigmaRotors: rotors,
                     enigmaStart: start,
-                    key: start > 0 ? `${start}|${rotors.join('; ')}` : rotors.join('; '),
+                    key: rotors.join('; '),
+                    output: "",
                   });
                 } else {
-                  updateCipherStep(id, { cipher });
+                  updateCipherStep(id, { cipher, key: "", output: "" });
                 }
               }}
               onKeyChange={(id, key) => updateCipherStep(id, { key })}
