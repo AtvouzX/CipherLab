@@ -5,7 +5,7 @@ import { HillCipher } from './ciphers/hill';
 import { PlayfairCipher } from './ciphers/playfair';
 import { VigenereCipher } from './ciphers/vigenere';
 
-export { Cipher } from './ciphers/types';
+export type { Cipher } from './ciphers/types';
 export { AffineCipher } from './ciphers/affine';
 export { EnigmaCipher } from './ciphers/enigma';
 export { HillCipher } from './ciphers/hill';

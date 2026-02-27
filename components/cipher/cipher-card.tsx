@@ -328,7 +328,7 @@ export function CipherCard({
                             <Button
                                 variant="outline"
                                 size="sm"
-                                className="rounded-full border-slate-300 text-slate-700 hover:bg-slate-100"
+                                className="rounded-full border-slate-300 text-slate-700 hover:bg-red-100"
                                 onClick={() => onRemove(step.id)}
                             >
                                 Remove
