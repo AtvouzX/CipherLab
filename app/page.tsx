@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { MagicCard } from "@/components/ui/magic-card";
-import { ShimmerButton } from "@/components/ui/shimmer-button";
+import { Button } from "@/components/ui/button";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 import { Particles } from "@/components/ui/particles";
 import { Switch } from "@/components/ui/switch";
 import { CipherCard, CipherStep } from "@/components/cipher/cipher-card";
-import { ciphers, Cipher } from "@/lib/ciphers";
+import { ciphers } from "@/lib/ciphers";
 
 export default function Home() {
   const [userInput, setUserInput] = useState("");
@@ -74,20 +74,19 @@ export default function Home() {
           <p className="text-black-300">Encode & Decode Cipher Tool</p>
           <p className="text-black-300">by Faiz Abdul Hanif</p>
           <div className="flex justify-center items-center gap-6 mt-6">
-            <span className={`text-lg font-semibold transition-all duration-300 ${mode === 'encode' ? 'text-green-400 scale-110' : 'text-slate-400'}`}>
-              Encode
-            </span>
-            <Switch
-              checked={mode === 'decode'}
-              onCheckedChange={(checked) => {
-                console.log('Switch changed:', checked);
-                setMode(checked ? 'decode' : 'encode');
-              }}
-              className="scale-150 shadow-lg border-2 border-transparent data-[state=checked]:border-red-400 data-[state=unchecked]:border-green-400"
-            />
-            <span className={`text-lg font-semibold transition-all duration-300 ${mode === 'decode' ? 'text-red-400 scale-110' : 'text-slate-400'}`}>
-              Decode
-            </span>
+            <div className="flex items-center gap-3 rounded-full bg-white/70 px-4 py-2 shadow-sm backdrop-blur border border-slate-200/70">
+              <span className={`text-sm font-semibold transition-all duration-300 ${mode === 'encode' ? 'text-slate-900' : 'text-slate-500'}`}>
+                Encode
+              </span>
+              <Switch
+                checked={mode === 'decode'}
+                onCheckedChange={(checked) => setMode(checked ? 'decode' : 'encode')}
+                className="data-[state=checked]:bg-slate-800 data-[state=unchecked]:bg-slate-300 border border-slate-400/60 shadow-xs h-7 w-12"
+              />
+              <span className={`text-sm font-semibold transition-all duration-300 ${mode === 'decode' ? 'text-slate-900' : 'text-slate-500'}`}>
+                Decode
+              </span>
+            </div>
           </div>
         </div>
 
@@ -155,12 +154,21 @@ export default function Home() {
 
           {/* Controls */}
           <div className="flex gap-4 justify-center">
-            <ShimmerButton onClick={processChain}>
-              {mode === 'encode' ? 'Process Chain' : 'Decode Chain'}
-            </ShimmerButton>
-            <ShimmerButton onClick={addNextCipher} className="bg-gray-600 hover:bg-gray-500">
+            <Button
+              onClick={addNextCipher}
+              variant="outline"
+              className="relative overflow-hidden rounded-full px-6 py-3 text-sm font-semibold bg-white/70 text-slate-800 border border-slate-200/80 shadow-sm hover:bg-slate-100/90 transition-all duration-200 before:absolute before:inset-0 before:bg-gradient-to-r before:from-slate-100 before:via-transparent before:to-slate-100 before:opacity-0 hover:before:opacity-80 before:pointer-events-none"
+            >
               Add Next Cipher
-            </ShimmerButton>
+            </Button>
+            
+            <Button
+              onClick={processChain}
+              variant="outline"
+              className="relative overflow-hidden rounded-full px-6 py-3 text-sm font-semibold bg-white/80 text-slate-900 border border-slate-200/80 shadow-sm hover:bg-slate-100/90 transition-all duration-200 before:absolute before:inset-0 before:bg-gradient-to-r before:from-slate-100 before:via-transparent before:to-slate-100 before:opacity-0 hover:before:opacity-80 before:pointer-events-none"
+            >
+              {mode === 'encode' ? 'Encode' : 'Decode'}
+            </Button>
           </div>
         </div>
       </div>
