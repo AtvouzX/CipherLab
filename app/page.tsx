@@ -76,12 +76,12 @@ export default function Home() {
           <h1 className="text-4xl font-bold mb-2 text-black drop-shadow-lg">
             CipherLab
           </h1>
-          <p className="text-black-300">Encode & Decode Cipher Tool</p>
+          <p className="text-black-300">Encrypt & Decrypt Cipher Tool</p>
           <p className="text-black-300">by Faiz Abdul Hanif</p>
           <div className="flex justify-center items-center gap-6 mt-6">
             <div className="flex items-center gap-3 rounded-full bg-white/70 px-4 py-2 shadow-sm backdrop-blur border border-slate-200/70">
               <span className={`text-sm font-semibold transition-all duration-300 ${mode === 'encode' ? 'text-slate-900' : 'text-slate-500'}`}>
-                Encode
+                Encrypt
               </span>
               <Switch
                 checked={mode === 'decode'}
@@ -89,7 +89,7 @@ export default function Home() {
                 className="data-[state=checked]:bg-slate-800 data-[state=unchecked]:bg-slate-300 border border-slate-400/60 shadow-xs h-7 w-12"
               />
               <span className={`text-sm font-semibold transition-all duration-300 ${mode === 'decode' ? 'text-slate-900' : 'text-slate-500'}`}>
-                Decode
+                Decrpyt
               </span>
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function Home() {
               onClick={processChain}
               className="relative overflow-hidden rounded-full px-6 py-3 text-sm font-semibold bg-slate-800 text-white border border-slate-900 shadow-sm transition-all duration-200 hover:bg-slate-700 focus-visible:ring-slate-400"
             >
-              {mode === 'encode' ? 'Encode' : 'Decode'}
+              {mode === 'encode' ? 'Encrypt' : 'Decrypt'}
             </Button>
           </div>
         </div>
